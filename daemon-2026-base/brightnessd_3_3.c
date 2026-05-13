@@ -38,9 +38,22 @@ static int __attribute__((unused)) clamp(int value, int min, int max)
 static int read_int_file(const char *path, int *value)
 {
     // TASK 3.3: reaproveite a implementacao da task 3.2.
-    (void)path;
-    (void)value;
-    return -ENOSYS;
+     FILE *file;
+    int ret;
+
+    file = fopen(path, "r");
+
+    if (!file)
+        return -errno;
+
+    ret = fscanf(file, "%d", value);
+    
+    fclose(file);
+    
+    if (ret != 1)
+        return -EINVAL;
+
+    return 0;
 }
 
 static int __attribute__((unused)) write_int_file(const char *path, int value)
