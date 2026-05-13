@@ -60,9 +60,22 @@ static int __attribute__((unused)) write_int_file(const char *path, int value)
 {
     // TASK 3.3: abra path para escrita e escreva value seguido de '\n'.
     // Use essa funcao para atualizar o brilho real da tela.
-    (void)path;
-    (void)value;
-    return -ENOSYS;
+    FILE *file;
+    int ret;
+
+    file = fopen(path, "w");
+
+    if (!file)
+        return -errno;
+
+    ret = fprintf(file, "%d\n", value);
+
+    fclose(file);
+
+    if (ret < 0)
+        return -errno;
+    
+    return 0;
 }
 
 static int ldr_to_brightness(int ldr, int max_brightness)
